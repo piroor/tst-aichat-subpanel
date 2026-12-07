@@ -1,0 +1,11 @@
+{
+  "manifest_version": 2,
+  "name": "Embedding test",
+  "version": "0.0.1",
+  "browser_specific_settings": {
+    "gecko": { "id": "embed-test@example.invalid" }
+  },
+  "permissions": ["webRequest", "webRequestBlocking", "<all_urls>"],
+  "background": { "scripts": ["background.js"] },
+  "web_accessible_resources": ["panel.html"]
+}
