@@ -19,11 +19,15 @@ Choose your chatbot on the options page before using it. You can also choose whi
 * Only pages with `http:` or `https:` URL can be summarized, and only one tab at a time. The chatbot receives just the URL, so it cannot read pages which require login.
 
 * About the chat in the subpanel:
-  * Usage of the APIs is billed by the services, separately from their subscription plans.
+  * Tree Style Tab is required.
+  * You need your own API key. For the Claude API, issue it at [Claude Platform](https://platform.claude.com/). An OpenAI compatible API needs its base URL and a model name, and a key if the server requires it (local servers may not). For such a server, you also need to allow access to it with the button on the options page.
+  * Usage of the APIs is billed by the services, separately from their subscription plans. A subscription of a chatbot (like Claude Pro or ChatGPT Plus) cannot be used for the subpanel.
+  * It is not the web page of the chatbot: conversations are not shared with the history on the chatbot's website, and features of the website are not available.
+  * The subpanel does not read or mirror chatbot pages opened in tabs, because it is likely to violate terms of the services.
   * "Summarize Page" for the subpanel is available only with the Claude API, which reads the page from its URL. Pages requiring login cannot be read.
-  * The subpanel is not opened automatically. Show it in Tree Style Tab by yourself.
+  * The subpanel is not opened automatically. Show it in Tree Style Tab by yourself. Note that "Summarize Page" for the subpanel calls the API, and is billed, even while the subpanel is not shown.
   * Images in replies are not loaded, they are shown as links.
-  * Conversations are lost when Firefox is restarted.
+  * Each window has one conversation. It is lost when the window is closed or Firefox is restarted, and a new one starts when you summarize a page or send a message after changing the API or the model.
   * API keys are stored without encryption in your Firefox profile.
 
 ## Privacy Policy
