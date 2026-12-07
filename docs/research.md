@@ -203,8 +203,8 @@ unverified.)
   `isTrusted == false`, which the site can tell. IME, selection, file
   attachment, clipboard and passkeys are not expected to be relayed properly.
 * An own chat UI which types into the page and reads replies would be easier to
-  use, but depends on each site's DOM, and may conflict with terms against
-  automated use more than embedding does (terms not checked).
+  use, but depends on each site's DOM, and conflicts with terms against
+  automated use more directly than embedding does (section 11).
 
 ### 6.2 Window following the position of the sub panel (not prototyped)
 
@@ -433,3 +433,42 @@ Unverified:
   real local LLM servers (they may need to allow the origin of the extension).
 * Building the XPI with `make`. For AMO, the bundled SDK will need the source and
   build instructions to be submitted.
+
+## 11. Terms about mirroring a chatbot tab into the sub panel
+
+The idea: keep the chatbot open in a background tab, watch its content, and show
+it in the addon's own chat screen in the sub panel.
+
+Checked on 2026-12-07. The clauses were fetched and quoted by a helper agent; the
+full texts were not read again. The judgments are an interpretation, not legal
+advice.
+
+**Conclusion: do not implement it.** With most of the services it is likely to
+violate the terms, even if it only reads replies and sends no input.
+
+| Service | Judgment | Clauses | Source (effective date) |
+|---|---|---|---|
+| Claude (claude.ai) | likely violation | "To crawl, scrape, or otherwise harvest data or information from our Services" / "to access the Services through automated or non-human means" (except via an API key or where explicitly permitted) (section 3) | https://www.anthropic.com/legal/consumer-terms (2025-10-08) |
+| ChatGPT | likely violation | "Automatically or programmatically extract data or Output" | https://openai.com/policies/row-terms-of-use/ (2026-01-01) |
+| Copilot | likely violation | "Don't use tools or computer programs (like bots or scrapers) to access Copilot." | https://www.microsoft.com/en-us/microsoft-copilot/for-individuals/termsofuse (2026-08-18) |
+| Mistral | likely violation | "Use any method to extract any content from the Mistral AI Products other than as permitted through the Mistral AI Products" (section 3(f)) | https://legal.mistral.ai/terms/row-consumer-terms (2026-10-12) |
+| Gemini | depends on interpretation | the forbidden automated access is one violating machine-readable instructions like robots.txt; scraping content of others is listed as a ground of suspension | https://policies.google.com/terms (2026-07-30, Japan version) |
+| HuggingChat | unknown | no clear clause in the texts read | https://huggingface.co/terms-of-service (2022-09-15), https://huggingface.co/content-policy (2025-04-10) |
+
+* No exception for the user's own conversations was found: the clauses restrict
+  the way to take contents out.
+* There is room to argue that it only shows again, in the user's own browser, a
+  page the user opened. But watching continuously and importing automatically
+  fits the wording well.
+* Sending input from the sub panel too would be operating the service by a
+  program, which is clearer.
+* Unlike embedding (section 9), no header is rewritten, so the Mozilla policy
+  about security headers is not involved. Against the terms of the services it is
+  more direct.
+* The users' accounts would be at risk.
+* Alternatives: the chat via APIs (section 10), or split view (6.4), which reads
+  nothing from the pages.
+
+Not checked: Anthropic's Usage Policy about this point, the Microsoft Services
+Agreement about this point, supplemental terms of Hugging Face (and HuggingChat),
+the EEA version of Mistral's terms, and actual enforcement.
