@@ -10,6 +10,10 @@ Items marked "unverified" were not tested.
 Status on 2026-12-07: the base feature (open the chatbot in a new tab) is
 implemented, see section 7. Ways to show the chatbot beside the page are
 compared in section 6; none of them is implemented yet.
+A chat of the addon's own in the sub panel, calling APIs, is prototyped (section
+10).
+**Embedding with rewritten headers (sections 3 and 4) conflicts with Mozilla's
+add-on policy and is not recommended; see section 9.**
 
 ## 1. How Firefox implements the feature
 
@@ -121,6 +125,10 @@ Limitations of this experiment:
 
 ### 3.4 Cautions for a real implementation
 
+> Superseded by section 9: following the points below does not make it
+> acceptable. Removing only `frame-ancestors`, or making it opt-in, still relaxes
+> the CSP, which Mozilla's add-on policy forbids.
+
 * Removing the whole `Content-Security-Policy` header also drops the site's other
   protections (XSS etc.). Remove only the `frame-ancestors` directive (and
   `X-Frame-Options`), only for sub frames of this extension's panel page.
@@ -130,6 +138,8 @@ Limitations of this experiment:
 * Sites may change their headers / bot checks at any time.
 
 ## 4. Proposed design
+
+> Item 2 (the optional sub panel) is not recommended any more; see section 9.
 
 1. **Base (no strong permissions)**: a context menu item "Ask <name>" for tabs
    (`menus` with `contexts: ['tab']` for the native tab bar; TST's fake context
@@ -163,12 +173,12 @@ of web standards; request headers were not recorded in the experiment.
 * These services refuse embedding, so a framed instance suggests that something
   removed the restriction. The random origin of the extension does not matter.
 
-Whether any service actually detects it or treats it as abuse, and what their
-terms say, were not investigated. Users' accounts could be affected. Disguising
+Whether any service actually detects it or treats it as abuse was not
+investigated. Their terms are summarized in section 9. Users' accounts could be affected. Disguising
 requests or page checks to avoid detection is not an option for this project,
 because it deceives the service about its restriction. If a sub panel embedding
-the page is made at all: check the terms first, make it opt-in with the risk
-explained, or limit it to services which permit it. (chatgpt.com allows three
+the page is considered at all, it needs permission of the service, and also
+confirmation that Mozilla's add-on policy allows it (section 9). (chatgpt.com allows three
 extension IDs in its `frame-ancestors`, so allowlisting exists; whose they are is
 unverified.)
 
@@ -176,7 +186,7 @@ unverified.)
 
 | Way | Removes restrictions | Verdict |
 |---|---|---|
-| Embedding in the sub panel (section 3) | yes | possible, but see sections 3.4 and 5 |
+| Embedding in the sub panel (section 3) | yes | technically possible, not recommended (section 9) |
 | 6.1 Hidden page relayed to the sub panel | no | not recommended |
 | 6.2 Window overlaid on the sub panel | no | not recommended |
 | 6.3 Separate window beside the browser | no | feasible, untested |
@@ -280,3 +290,144 @@ Unverified:
   `webRequestBlocking` in MV3), but not checked against the documentation.
 * Whether TST has an API to open or switch its sub panel (needed only for a sub
   panel).
+
+## 9. Add-on policy and terms of service about embedding
+
+Checked on 2026-12-07, for embedding the chatbot pages in a sub panel by
+removing the headers which refuse framing. The pages were fetched and quoted by
+helper agents; the full texts were not read again. The risk levels are an
+interpretation, not legal advice.
+
+### 9.1 Mozilla Add-on Policies (decisive)
+
+https://extensionworkshop.com/documentation/publish/add-on-policies/ (last
+update 2026-12-01), "Development Practices":
+
+> Add-ons must not relax web page security headers, such as the Content Security
+> Policy.
+
+* It applies to both listed and self-distributed add-ons. Non-compliant add-ons
+  may be rejected or blocked.
+* Removing only `frame-ancestors` is also read as relaxing the CSP, and making
+  the feature opt-in does not help.
+* `X-Frame-Options` is not named.
+
+### 9.2 Terms of the services
+
+None of the texts read names iframes or rewriting headers. The relevant clauses
+forbid circumventing protective measures or restrictions. The headers refusing
+framing protect against clickjacking, so removing them reads naturally as such
+circumvention, even with manual input only and no scraping.
+
+| Service | Risk | Clause | Source (effective date) |
+|---|---|---|---|
+| Claude | high | "bypassing any of our systems or protective measures" (section 3); the Usage Policy also forbids bypassing restrictions | https://www.anthropic.com/legal/consumer-terms (2025-10-08), https://www.anthropic.com/legal/aup (2026-11-12) |
+| ChatGPT | high | "bypass any protective measures or safety mitigations we put on our Services" | https://openai.com/policies/row-terms-of-use/ (2026-01-01) |
+| Gemini | high | "bypassing our systems or protective measures" | https://policies.google.com/terms (2026-07-30) |
+| Mistral | high | "circumventing, or bypassing security or moderation mechanisms" (section 3(e)) | https://legal.mistral.ai/terms/row-consumer-terms (2026-10-12) |
+| Copilot | medium to high | "Don't circumvent any restrictions on access to, usage, or availability of the Services" (3.a.vi) | https://www.microsoft.com/en-us/servicesagreement (2026-09-30) |
+| HuggingChat | medium, uncertain | "bypass restrictions" in the Content Policy, with tunnels and proxies as examples; may not cover this case | https://huggingface.co/content-policy (2025-04-10) |
+
+Who may be affected:
+
+* Users: the services provide for suspending accounts on violations. For Google
+  and Microsoft, other services of the account may be affected too.
+* Developers: Google's terms also forbid "providing services that encourage
+  others to violate these terms".
+
+### 9.3 Limits of this check
+
+* Terms specific to HuggingChat require login and were not read.
+* Only the non-EEA version of Mistral's consumer terms was read.
+* Differences of Japanese or Japan specific versions were not checked.
+* Actual enforcement and cases of suspension were not investigated.
+* Google's Generative AI Prohibited Use Policy is announced to be updated on
+  2027-01-05.
+
+### 9.4 Consequences
+
+* Do not implement embedding with rewritten headers. For showing a chatbot
+  beside the page, split view (6.4) rewrites nothing and is the candidate.
+* The implemented feature (a new tab with `?q=`) removes no restriction. Note
+  that Copilot's terms say "Don't use tools or computer programs (like bots or
+  scrapers) to access Copilot"; opening a link by the user's operation is
+  unlikely to be meant, but check whether `?q=` submits the prompt
+  automatically (https://www.microsoft.com/en-us/microsoft-copilot/for-individuals/termsofuse,
+  2026-08-18).
+
+## 10. Own chat UI in the sub panel, calling APIs
+
+An alternative to embedding: the sub panel shows the addon's own chat page, and
+the background page calls APIs of the services. No page of a service is embedded
+and no header is rewritten, so the problems of section 9 do not arise.
+
+### 10.1 Design
+
+* The sub panel talks to the background page with `runtime.connect()` (a sub
+  panel cannot receive `runtime.sendMessage()` of the background page). TST adds
+  `?windowId=` to the URL of the panel.
+* Only host permissions of the APIs are needed to call them.
+* The user needs an API key, billed separately. Subscriptions of the web services
+  cannot be used.
+* Rough cost of one summary (10k input and 1k output tokens, prices cached on
+  2026-11-03): Claude Haiku 5.5 about $0.0015, Sonnet 5.5 about $0.03, Opus 5.5
+  about $0.06.
+* APIs seen as available: Claude, OpenAI, Gemini, Mistral, Hugging Face, and
+  local LLM servers with an OpenAI compatible API. No public API seems to exist
+  for the consumer Copilot. Except for Claude, this is from knowledge, not
+  checked.
+* A URL alone is not enough for most APIs. Claude has the server side web fetch
+  tool (no extra charge besides tokens, cannot read pages requiring login, URLs
+  up to 250 characters). Otherwise the addon would have to extract the text of
+  the page, which needs permissions to read pages.
+* Keys are stored in `storage.local`, not synchronized. Replies are untrusted
+  input (prompt injection by pages). Anthropic's documentation of web fetch warns
+  of data exfiltration when untrusted input and sensitive data are mixed.
+* Not checked: how terms of each API treat clients using the user's own key.
+* TST has no API for other addons to open or switch the sub panel
+  (`kCOMMAND_SWITCH_SUBPANEL` is internal; TST 4.5.0).
+
+### 10.2 Prototype
+
+* Backends: Claude (official SDK, bundled with esbuild into `extlib/`, with web
+  fetch and server side fallback on refusals) and OpenAI compatible APIs
+  (`fetch`, chat only).
+* "Summarize Page (Sub Panel)" is available only with Claude, because the others
+  cannot read the URL.
+* Replies are shown as plain text (no Markdown), so no HTML from models is
+  interpreted.
+* Conversations are kept only in memory, one per window.
+* Not done: extracting page text, Markdown, saving history, other native APIs.
+
+### 10.3 Verification of the prototype
+
+Verified in headless Firefox with TST, with real clicks and key input, against a
+local server imitating both APIs (the test pointed the SDK at it): the sub panel
+is registered and shown, streaming, continuation after `pause_turn`, history of
+the second turn, stopping (the stopped turn is not kept in the history),
+"Summarize Page (Sub Panel)", an authentication error, chat via an OpenAI
+compatible API, and HTML in replies shown as text.
+
+Note: with the API version `2026-10-21`, the SDK sends the key as
+`Authorization: Bearer`, not `X-Api-Key`.
+
+Verified by the maintainer with the real Claude API (2026-12-07):
+
+* Summarizing a page into the sub panel.
+* Further questions after the summary, so the previous reply is accepted when it
+  is sent back.
+* Input with IME: committing conversions in small pieces did not send the text.
+* A page requiring Basic authentication could not be summarized (the reply said
+  so). This is expected: web fetch runs on Anthropic's servers without the
+  credentials of the browser. Pages requiring login or in private networks should
+  be the same (not tried). Supporting them needs the addon to extract the text
+  of the page and send it, which should be an explicit choice of the user.
+
+Unverified:
+
+* Real APIs: refusals and fallback, actual cost, long URLs (over 250
+  characters), OpenAI compatible APIs.
+* Requesting the permission for an OpenAI compatible server by the button, and
+  real local LLM servers (they may need to allow the origin of the extension).
+* Building the XPI with `make`. For AMO, the bundled SDK will need the source and
+  build instructions to be submitted.
