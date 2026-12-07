@@ -29,7 +29,7 @@ const mItemsById = {
   },
   [Constants.MENU_SUMMARIZE_IN_PANEL]: {
     parentId: Constants.MENU_ASK,
-    title:    browser.i18n.getMessage('menu_summarizePageInPanel_label'),
+    title:    browser.i18n.getMessage('menu_summarizePage_label'),
     visible:  false,
     enabled:  true,
   },
@@ -94,7 +94,11 @@ async function isMultiselected(tab) {
 export async function update(tab) {
   await configs.$loaded;
   const provider = Chat.getProvider(configs);
-  const availableInPanel = Chat.canSummarizeByURL(Chat.getAPI(configs));
+  const showInTab   = configs.summarizeInTabMenu && !!provider;
+  const showInPanel = configs.summarizeInPanelMenu && Chat.canSummarizeByURL(Chat.getAPI(configs));
+  // Labels tell where the result appears, only when there are two choices.
+  const bothShown = showInTab && showInPanel;
+  const wanted    = configs.summarizeInTabMenu || configs.summarizeInPanelMenu;
   const enabled = !tab || !!Chat.getPageURL(tab.url);
   // Same to Firefox, the command is available only for a single tab.
   const multiselected = !!tab && await isMultiselected(tab);
@@ -105,18 +109,20 @@ export async function update(tab) {
         // "&" must be escaped, otherwise it is treated as an access key.
         browser.i18n.getMessage('menu_askProvider_label', provider.name.replace(/&/g, '&&')) :
         browser.i18n.getMessage('menu_askGeneric_label'),
-      visible: !multiselected,
+      visible: wanted && !multiselected,
     }),
     ...updateItem(Constants.MENU_SUMMARIZE, {
-      visible: !!provider,
+      title:   browser.i18n.getMessage(bothShown ? 'menu_summarizePageInTab_label' : 'menu_summarizePage_label'),
+      visible: showInTab,
       enabled,
     }),
     ...updateItem(Constants.MENU_SUMMARIZE_IN_PANEL, {
-      visible: availableInPanel,
+      title:   browser.i18n.getMessage(bothShown ? 'menu_summarizePageInPanel_label' : 'menu_summarizePage_label'),
+      visible: showInPanel,
       enabled,
     }),
     ...updateItem(Constants.MENU_CHOOSE, {
-      visible: !provider && !availableInPanel,
+      visible: !showInTab && !showInPanel,
     }),
   ]);
 }

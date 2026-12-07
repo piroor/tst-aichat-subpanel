@@ -9,6 +9,11 @@
   "menu_askGeneric_label": { "message": "Ask AI Chatbot" },
   "menu_summarizePage_label": { "message": "Summarize Page" },
   "menu_chooseChatbot_label": { "message": "Choose a Chatbot..." },
+  "menu_summarizePageInTab_label": { "message": "Summarize Page (Child Tab)" },
+
+  "config_menu_caption": { "message": "\"Summarize Page\" items in the context menu of tabs:" },
+  "config_summarizeInTabMenu_label": { "message": "Open in a child tab (uses the chatbot chosen below)" },
+  "config_summarizeInPanelMenu_label": { "message": "Show in the sub panel (requires the Claude API)" },
 
   "prompt_summarizePage": { "message": "Please summarize the webpage at %pageUrl% using precise and concise language. Use headers and bulleted lists in the summary, to make it scannable. Maintain the meaning and factual accuracy." },
 

@@ -39,6 +39,10 @@ export const configs = new Configs({
   // empty = the default prompt of the current locale
   summarizePrompt: '',
 
+  // which context menu items to summarize the page are shown
+  summarizeInTabMenu:   true,
+  summarizeInPanelMenu: true,
+
   // for the chat in the sub panel
   apiProvider: '',
 

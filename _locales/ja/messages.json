@@ -9,6 +9,11 @@
   "menu_askGeneric_label": { "message": "AI チャットボットに尋ねる" },
   "menu_summarizePage_label": { "message": "ページを要約" },
   "menu_chooseChatbot_label": { "message": "チャットボットを選択..." },
+  "menu_summarizePageInTab_label": { "message": "ページを要約（子タブ）" },
+
+  "config_menu_caption": { "message": "タブのコンテキストメニューに表示する「ページを要約」:" },
+  "config_summarizeInTabMenu_label": { "message": "子タブで開く（下で選んだチャットボットを使います）" },
+  "config_summarizeInPanelMenu_label": { "message": "サブパネルに表示する（Claude APIの設定が必要です）" },
 
   "prompt_summarizePage": { "message": "Please summarize the webpage at %pageUrl% using precise and concise language in Japanese. Use headers and bulleted lists in the summary, to make it scannable. Maintain the meaning and factual accuracy." },
 

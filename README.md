@@ -7,7 +7,7 @@ It opens the chosen chatbot in a new tab with a prompt to summarize the page. It
 
 It also provides an experimental chat in a subpanel of Tree Style Tab. The subpanel does not embed web pages of chatbots: it is a chat screen of this addon which calls the [Claude API](https://platform.claude.com/) or an OpenAI compatible API with your own API key.
 
-Choose your chatbot on the options page before using it.
+Choose your chatbot on the options page before using it. You can also choose which "Summarize Page" items appear in the context menu: one to open in a child tab, one to show in the subpanel, or both.
 
 * [Development builds for each commit are available at "Artifacts" of the CI/CD action](https://github.com/piroor/tst-aichat-subpanel/actions?query=workflow%3ACI%2FCD)
 
@@ -20,7 +20,7 @@ Choose your chatbot on the options page before using it.
 
 * About the chat in the subpanel:
   * Usage of the APIs is billed by the services, separately from their subscription plans.
-  * "Summarize Page (Sub Panel)" is available only with the Claude API, which reads the page from its URL. Pages requiring login cannot be read.
+  * "Summarize Page" for the subpanel is available only with the Claude API, which reads the page from its URL. Pages requiring login cannot be read.
   * The subpanel is not opened automatically. Show it in Tree Style Tab by yourself.
   * Images in replies are not loaded, they are shown as links.
   * Conversations are lost when Firefox is restarted.
