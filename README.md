@@ -22,7 +22,8 @@ Choose your chatbot on the options page before using it.
   * Usage of the APIs is billed by the services, separately from their subscription plans.
   * "Summarize Page (Sub Panel)" is available only with the Claude API, which reads the page from its URL. Pages requiring login cannot be read.
   * The subpanel is not opened automatically. Show it in Tree Style Tab by yourself.
-  * Replies are shown as plain text, and conversations are lost when Firefox is restarted.
+  * Images in replies are not loaded, they are shown as links.
+  * Conversations are lost when Firefox is restarted.
   * API keys are stored without encryption in your Firefox profile.
 
 ## Privacy Policy

@@ -171,6 +171,11 @@ browser.runtime.onConnect.addListener(port => {
         reset(windowId);
         break;
 
+      case Constants.PANEL_OPEN_LINK:
+        if (Chat.parseWebURL(message.url))
+          browser.tabs.create({ url: message.url, windowId });
+        break;
+
       case Constants.PANEL_OPEN_OPTIONS:
         browser.runtime.openOptionsPage();
         break;

@@ -53,4 +53,5 @@ export const PANEL_SEND         = 'send';
 export const PANEL_STOP         = 'stop';
 export const PANEL_RESET        = 'reset';
 export const PANEL_OPEN_OPTIONS = 'open-options';
+export const PANEL_OPEN_LINK    = 'open-link';
 export const NOTIFY_PANEL_STATE = 'state';

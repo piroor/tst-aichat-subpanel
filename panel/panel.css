@@ -56,7 +56,55 @@ header {
 .message {
   margin: 0 0 0.5em;
   overflow-wrap: anywhere;
+}
+
+.message.user,
+.message.notice {
   white-space: pre-wrap;
+}
+
+/* Markdown of replies, compact for the narrow panel */
+.message.assistant :is(p, ul, ol, pre, blockquote, .table) {
+  margin: 0 0 0.5em;
+}
+.message.assistant :is(ul, ol) {
+  padding-inline-start: 1.5em;
+}
+.message.assistant li > :is(ul, ol) {
+  margin: 0;
+}
+.message.assistant :is(h1, h2, h3, h4, h5, h6) {
+  font-size: 1em;
+  margin: 0.75em 0 0.25em;
+}
+.message.assistant :is(h1, h2) {
+  font-size: 1.15em;
+}
+.message.assistant code {
+  background: var(--in-content-button-background);
+  font-family: monospace;
+}
+.message.assistant pre {
+  background: var(--in-content-button-background);
+  overflow-x: auto;
+  padding: 0.25em 0.5em;
+}
+.message.assistant pre code {
+  background: transparent;
+}
+.message.assistant blockquote {
+  border-inline-start: 0.25em solid var(--in-content-button-background);
+  padding-inline-start: 0.5em;
+}
+.message.assistant .table {
+  overflow-x: auto;
+}
+.message.assistant table {
+  border-collapse: collapse;
+}
+.message.assistant :is(th, td) {
+  border: thin solid var(--in-content-box-border-color-mixed);
+  padding: 0.1em 0.4em;
 }
 
 .message.user {

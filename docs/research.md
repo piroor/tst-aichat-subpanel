@@ -394,10 +394,12 @@ and no header is rewritten, so the problems of section 9 do not arise.
   (`fetch`, chat only).
 * "Summarize Page (Sub Panel)" is available only with Claude, because the others
   cannot read the URL.
-* Replies are shown as plain text (no Markdown), so no HTML from models is
-  interpreted.
+* Replies are rendered as Markdown (parsed by `marked`). Elements are built from
+  the tokens one by one, without HTML strings: HTML in replies is shown as text,
+  images are not loaded (shown as links), and only `http:` / `https:` links are
+  opened, in tabs by the background page.
 * Conversations are kept only in memory, one per window.
-* Not done: extracting page text, Markdown, saving history, other native APIs.
+* Not done: extracting page text, saving history, other native APIs.
 
 ### 10.3 Verification of the prototype
 

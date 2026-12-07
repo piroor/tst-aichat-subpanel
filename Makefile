@@ -6,7 +6,7 @@ NPM_BIN_DIR := $(NPM_MOD_DIR)/.bin
 all: xpi
 
 install_dependency:
-	[ -e "$(NPM_BIN_DIR)/eslint" -a -e "$(NPM_BIN_DIR)/jsonlint" -a -e "$(NPM_BIN_DIR)/esbuild" -a -e "$(NPM_MOD_DIR)/@anthropic-ai/sdk" ] || npm install --save-dev
+	[ -e "$(NPM_BIN_DIR)/eslint" -a -e "$(NPM_BIN_DIR)/jsonlint" -a -e "$(NPM_BIN_DIR)/esbuild" -a -e "$(NPM_MOD_DIR)/@anthropic-ai/sdk" -a -e "$(NPM_MOD_DIR)/marked" ] || npm install --save-dev
 
 install_hook:
 	echo '#!/bin/sh\nmake lint' > "$(CURDIR)/.git/hooks/pre-commit" && chmod +x "$(CURDIR)/.git/hooks/pre-commit"
@@ -33,4 +33,5 @@ install_extlib: install_dependency
 	cp submodules/webextensions-lib-configs/Configs.js extlib/; echo 'export default Configs;' >> extlib/Configs.js
 	cp submodules/webextensions-lib-options/Options.js extlib/; echo 'export default Options;' >> extlib/Options.js
 	cp submodules/webextensions-lib-l10n/l10n.js extlib/; echo 'export default l10n;' >> extlib/l10n.js
+	cp "$(NPM_MOD_DIR)/marked/lib/marked.esm.js" extlib/marked.js
 	"$(NPM_BIN_DIR)/esbuild" "$(NPM_MOD_DIR)/@anthropic-ai/sdk/index.mjs" --bundle --format=esm --platform=browser --log-level=warning --outfile=extlib/anthropic-sdk.js
