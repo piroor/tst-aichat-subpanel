@@ -27,6 +27,12 @@ const mItemsById = {
     visible:  false,
     enabled:  true,
   },
+  [Constants.MENU_SUMMARIZE_IN_PANEL]: {
+    parentId: Constants.MENU_ASK,
+    title:    browser.i18n.getMessage('menu_summarizePageInPanel_label'),
+    visible:  false,
+    enabled:  true,
+  },
   [Constants.MENU_CHOOSE]: {
     parentId: Constants.MENU_ASK,
     title:    browser.i18n.getMessage('menu_chooseChatbot_label'),
@@ -88,6 +94,8 @@ async function isMultiselected(tab) {
 export async function update(tab) {
   await configs.$loaded;
   const provider = Chat.getProvider(configs);
+  const availableInPanel = Chat.canSummarizeByURL(Chat.getAPI(configs));
+  const enabled = !tab || !!Chat.getPageURL(tab.url);
   // Same to Firefox, the command is available only for a single tab.
   const multiselected = !!tab && await isMultiselected(tab);
 
@@ -101,10 +109,14 @@ export async function update(tab) {
     }),
     ...updateItem(Constants.MENU_SUMMARIZE, {
       visible: !!provider,
-      enabled: !tab || !!Chat.getPageURL(tab.url),
+      enabled,
+    }),
+    ...updateItem(Constants.MENU_SUMMARIZE_IN_PANEL, {
+      visible: availableInPanel,
+      enabled,
     }),
     ...updateItem(Constants.MENU_CHOOSE, {
-      visible: !provider,
+      visible: !provider && !availableInPanel,
     }),
   ]);
 }
@@ -121,6 +133,11 @@ export async function onClicked(menuItemId, contextTab) {
     case Constants.MENU_SUMMARIZE:
       if (contextTab)
         await Commands.summarizePage(contextTab.id);
+      break;
+
+    case Constants.MENU_SUMMARIZE_IN_PANEL:
+      if (contextTab)
+        await Commands.summarizePageInPanel(contextTab.id);
       break;
 
     case Constants.MENU_CHOOSE:

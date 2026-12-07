@@ -7,7 +7,15 @@
   "permissions": [
     "menus",
     "storage",
-    "tabs"
+    "tabs",
+    "https://api.anthropic.com/*"
+  ],
+  "optional_permissions": [
+    "<all_urls>"
+  ],
+  "web_accessible_resources": [
+    "panel/*",
+    "resources/*"
   ],
   "background": {
     "page": "/background/background.html"
@@ -27,7 +35,7 @@
       "id": "tst-aichat-subpanel@piro.sakura.ne.jp",
       "strict_min_version": "140.0",
       "data_collection_permissions": {
-        "required": ["browsingActivity"]
+        "required": ["authenticationInfo", "browsingActivity", "personalCommunications"]
       }
     }
   }

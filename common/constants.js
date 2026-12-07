@@ -41,3 +41,16 @@ export const PAGE_URL_PLACEHOLDER = '%pageUrl%';
 export const MENU_ASK       = 'ask';
 export const MENU_SUMMARIZE = 'summarize';
 export const MENU_CHOOSE    = 'choose';
+export const MENU_SUMMARIZE_IN_PANEL = 'summarize-in-panel';
+
+export const API_CLAUDE = 'claude';
+export const API_OPENAI = 'openai';
+
+// the connection and messages between the sub panel and the background page
+export const PANEL_PORT_NAME = 'panel';
+
+export const PANEL_SEND         = 'send';
+export const PANEL_STOP         = 'stop';
+export const PANEL_RESET        = 'reset';
+export const PANEL_OPEN_OPTIONS = 'open-options';
+export const NOTIFY_PANEL_STATE = 'state';

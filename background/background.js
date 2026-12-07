@@ -12,6 +12,7 @@ import {
 import * as Constants from '/common/constants.js';
 
 import * as ContextMenu from './context-menu.js';
+import * as Conversations from './conversations.js';
 
 async function registerToTST() {
   try {
@@ -24,6 +25,10 @@ async function registerToTST() {
         'fake-contextMenu-shown',
         'fake-contextMenu-click',
       ],
+      subPanel: {
+        title: browser.i18n.getMessage('subpanelName'),
+        url:   `moz-extension://${location.host}/panel/panel.html`,
+      },
     });
   }
   catch(_error) {
@@ -62,5 +67,8 @@ configs.$loaded.then(() => {
   registerToTST();
   ContextMenu.update();
 
-  configs.$addObserver(() => ContextMenu.update());
+  configs.$addObserver(() => {
+    ContextMenu.update();
+    Conversations.onConfigChanged();
+  });
 });

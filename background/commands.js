@@ -11,6 +11,25 @@ import {
 
 import * as Chat from '/common/chat.js';
 
+import * as Conversations from './conversations.js';
+
+function buildSummarizePrompt(pageURL) {
+  const template = configs.summarizePrompt.trim() || browser.i18n.getMessage('prompt_summarizePage');
+  return Chat.buildPrompt(template, pageURL);
+}
+
+// Starts a new conversation in the sub panel of the window of the tab.
+export async function summarizePageInPanel(tabId) {
+  await configs.$loaded;
+  const tab     = await browser.tabs.get(tabId);
+  const pageURL = Chat.getPageURL(tab.url);
+  if (!Chat.canSummarizeByURL(Chat.getAPI(configs)) || !pageURL)
+    return;
+
+  Conversations.reset(tab.windowId);
+  await Conversations.send(tab.windowId, buildSummarizePrompt(pageURL));
+}
+
 export async function summarizePage(tabId) {
   await configs.$loaded;
   const tab      = await browser.tabs.get(tabId);
@@ -19,9 +38,8 @@ export async function summarizePage(tabId) {
   if (!provider || !pageURL)
     return;
 
-  const template = configs.summarizePrompt.trim() || browser.i18n.getMessage('prompt_summarizePage');
   await browser.tabs.create({
-    url:         Chat.buildChatURL(provider, Chat.buildPrompt(template, pageURL)),
+    url:         Chat.buildChatURL(provider, buildSummarizePrompt(pageURL)),
     windowId:    tab.windowId,
     openerTabId: tab.id, // TST attaches the new tab as a child of the page
     active:      true,

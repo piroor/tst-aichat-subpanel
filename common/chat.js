@@ -28,7 +28,41 @@ export function getProvider({ provider, customName, customURL, customQueryParam 
   };
 }
 
-function parseWebURL(string) {
+// Returns settings of the API used by the chat in the sub panel, or null.
+export function getAPI({ apiProvider, claudeAPIKey, claudeModel, openaiBaseURL, openaiAPIKey, openaiModel }) {
+  switch (apiProvider) {
+    case Constants.API_CLAUDE:
+      if (!claudeAPIKey.trim() || !claudeModel.trim())
+        return null;
+      return {
+        type:   apiProvider,
+        apiKey: claudeAPIKey.trim(),
+        model:  claudeModel.trim(),
+      };
+
+    case Constants.API_OPENAI: {
+      const url = parseWebURL(openaiBaseURL.trim());
+      if (!url || !openaiModel.trim())
+        return null;
+      return {
+        type:    apiProvider,
+        baseURL: url.href.replace(/\/+$/, ''),
+        apiKey:  openaiAPIKey.trim(), // local servers may not require it
+        model:   openaiModel.trim(),
+      };
+    }
+
+    default:
+      return null;
+  }
+}
+
+// Only Claude can read the page from its URL, with its web fetch tool.
+export function canSummarizeByURL(api) {
+  return api?.type == Constants.API_CLAUDE;
+}
+
+export function parseWebURL(string) {
   try {
     const url = new URL(string);
     return /^https?:$/.test(url.protocol) ? url : null;

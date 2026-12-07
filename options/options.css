@@ -26,6 +26,7 @@ p {
 }
 
 input[type="text"],
+input[type="password"],
 textarea {
   box-sizing: border-box;
   width: 100%;

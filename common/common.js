@@ -39,9 +39,22 @@ export const configs = new Configs({
   // empty = the default prompt of the current locale
   summarizePrompt: '',
 
+  // for the chat in the sub panel
+  apiProvider: '',
+
+  claudeAPIKey: '',
+  claudeModel:  'claude-opus-5-5',
+
+  openaiBaseURL: '',
+  openaiAPIKey:  '',
+  openaiModel:   '',
+
   debug: false,
 }, {
   localKeys: [
+    // API keys must not be synchronized
+    'claudeAPIKey',
+    'openaiAPIKey',
     'debug',
   ]
 });

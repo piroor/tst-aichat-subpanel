@@ -37,5 +37,42 @@
     <p><textarea id="summarizePrompt"
                  rows="6"></textarea></p>
     <p>__MSG_config_summarizePrompt_description__</p>
+
+    <hr>
+    <h2>__MSG_config_api_caption__</h2>
+    <p>__MSG_config_api_description__</p>
+    <p><label>__MSG_config_apiProvider_label__
+              <select id="apiProvider">
+                <option value="">__MSG_config_provider_none__</option>
+                <option value="claude">Claude API</option>
+                <option value="openai">__MSG_config_apiProvider_openai__</option>
+              </select></label></p>
+    <fieldset id="api-claude" hidden>
+      <p><label>__MSG_config_apiKey_label__
+                <input id="claudeAPIKey"
+                       type="password"
+                       autocomplete="off"></label></p>
+      <p><label>__MSG_config_model_label__
+                <input id="claudeModel"
+                       type="text"
+                       placeholder="claude-opus-5-5"></label></p>
+      <p>__MSG_config_claudeModel_description__</p>
+    </fieldset>
+    <fieldset id="api-openai" hidden>
+      <p><label>__MSG_config_openaiBaseURL_label__
+                <input id="openaiBaseURL"
+                       type="text"
+                       placeholder="http://localhost:11434/v1"></label></p>
+      <p><button id="openai-permission"
+                 type="button">__MSG_config_openaiPermission_label__</button>
+         <span id="openai-permission-status"></span></p>
+      <p><label>__MSG_config_apiKey_label__
+                <input id="openaiAPIKey"
+                       type="password"
+                       autocomplete="off"></label></p>
+      <p><label>__MSG_config_model_label__
+                <input id="openaiModel"
+                       type="text"></label></p>
+    </fieldset>
   </body>
 </html>

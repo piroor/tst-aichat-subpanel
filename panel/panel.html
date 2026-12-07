@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <script type="module" src="./panel.js"></script>
+    <link rel="stylesheet" type="text/css" href="/resources/ui-color.css"/>
+    <link rel="stylesheet" type="text/css" href="panel.css"/>
+  </head>
+  <body>
+    <div id="not-configured" hidden>
+      <p id="not-configured-message"></p>
+      <p><button id="open-options" type="button"></button></p>
+    </div>
+    <div id="chat" hidden>
+      <header>
+        <span id="model"></span>
+        <button id="reset" type="button"></button>
+      </header>
+      <main id="messages"></main>
+      <form id="form">
+        <textarea id="input" rows="3"></textarea>
+        <button id="submit" type="submit"></button>
+      </form>
+    </div>
+  </body>
+</html>

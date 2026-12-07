@@ -102,6 +102,8 @@ const ESModuleFiles = [
   'background/*.js',
   'common/*.js',
   'options/*.js',
+  'panel/*.js',
+  'background/backends/*.js',
   'resources/module/*.js',
   'sidebar/*.js',
   'sidebar/components/*.js',
