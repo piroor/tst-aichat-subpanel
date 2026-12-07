@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <script type="module" src="/options/init.js"></script>
+    <link rel="stylesheet" type="text/css" href="/resources/ui-color.css"/>
+    <link rel="stylesheet" type="text/css" href="options.css"/>
+  </head>
+  <body>
+    <p><label>__MSG_config_provider_label__
+              <select id="provider">
+                <option value="">__MSG_config_provider_none__</option>
+                <option value="claude">Anthropic Claude</option>
+                <option value="chatgpt">ChatGPT</option>
+                <option value="copilot">Copilot</option>
+                <option value="huggingchat">HuggingChat</option>
+                <option value="lechat">Mistral Vibe</option>
+                <option value="custom">__MSG_config_provider_custom__</option>
+              </select></label></p>
+    <fieldset id="custom-provider" hidden>
+      <p><label>__MSG_config_customName_label__
+                <input id="customName"
+                       type="text"></label></p>
+      <p><label>__MSG_config_customURL_label__
+                <input id="customURL"
+                       type="text"
+                       placeholder="https://example.com/chat"></label></p>
+      <p><label>__MSG_config_customQueryParam_label__
+                <input id="customQueryParam"
+                       type="text"
+                       placeholder="q"></label></p>
+    </fieldset>
+    <p><label for="summarizePrompt">__MSG_config_summarizePrompt_label__</label></p>
+    <p><textarea id="summarizePrompt"
+                 rows="6"></textarea></p>
+    <p>__MSG_config_summarizePrompt_description__</p>
+  </body>
+</html>

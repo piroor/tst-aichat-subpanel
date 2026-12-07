@@ -1,0 +1,23 @@
+{
+  "extensionName": { "message": "TST AI Chat Subpanel" },
+  "extensionDescription": { "message": "タブのコンテキストメニュー（ツリー型タブ上を含む）に「AIチャットボットに尋ねる」コマンドを追加します。" },
+
+  "menu_askProvider_label": { "message": "$PROVIDER$ に尋ねる",
+    "placeholders": {
+      "PROVIDER": { "content": "$1", "example": "ChatGPT" }
+    }},
+  "menu_askGeneric_label": { "message": "AI チャットボットに尋ねる" },
+  "menu_summarizePage_label": { "message": "ページを要約" },
+  "menu_chooseChatbot_label": { "message": "チャットボットを選択..." },
+
+  "prompt_summarizePage": { "message": "Please summarize the webpage at %pageUrl% using precise and concise language in Japanese. Use headers and bulleted lists in the summary, to make it scannable. Maintain the meaning and factual accuracy." },
+
+  "config_provider_label": { "message": "チャットボット:" },
+  "config_provider_none": { "message": "（未選択）" },
+  "config_provider_custom": { "message": "カスタム" },
+  "config_customName_label": { "message": "名前:" },
+  "config_customURL_label": { "message": "URL:" },
+  "config_customQueryParam_label": { "message": "プロンプトを渡すクエリパラメーター名:" },
+  "config_summarizePrompt_label": { "message": "「ページを要約」のプロンプト:" },
+  "config_summarizePrompt_description": { "message": "「%pageUrl%」はページのURLに置き換えられます。空欄の場合は既定のプロンプトを使います。" }
+}

@@ -1,0 +1,23 @@
+{
+  "extensionName": { "message": "TST AI Chat Subpanel" },
+  "extensionDescription": { "message": "Adds an \"Ask AI chatbot\" command to the context menu of tabs, including ones in Tree Style Tab." },
+
+  "menu_askProvider_label": { "message": "Ask $PROVIDER$",
+    "placeholders": {
+      "PROVIDER": { "content": "$1", "example": "ChatGPT" }
+    }},
+  "menu_askGeneric_label": { "message": "Ask AI Chatbot" },
+  "menu_summarizePage_label": { "message": "Summarize Page" },
+  "menu_chooseChatbot_label": { "message": "Choose a Chatbot..." },
+
+  "prompt_summarizePage": { "message": "Please summarize the webpage at %pageUrl% using precise and concise language. Use headers and bulleted lists in the summary, to make it scannable. Maintain the meaning and factual accuracy." },
+
+  "config_provider_label": { "message": "Chatbot:" },
+  "config_provider_none": { "message": "(not chosen)" },
+  "config_provider_custom": { "message": "Custom" },
+  "config_customName_label": { "message": "Name:" },
+  "config_customURL_label": { "message": "URL:" },
+  "config_customQueryParam_label": { "message": "Name of the query parameter to pass the prompt:" },
+  "config_summarizePrompt_label": { "message": "Prompt for \"Summarize Page\":" },
+  "config_summarizePrompt_description": { "message": "\"%pageUrl%\" is replaced with the URL of the page. Leave the field blank to use the default prompt." }
+}
